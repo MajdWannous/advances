@@ -1,0 +1,33 @@
+<odoo>
+    <template id="report_hr_advance_request">
+        <t t-call="web.external_layout">
+            <main class="o_main">
+                <t t-if="docs">
+                    <t t-foreach="docs" t-as="doc">
+                        <h2>Advance Request</h2>
+                        <p><strong>Employee:</strong> <span t-field="doc.employee_id.name"/></p>
+                        <p><strong>Department:</strong> <span t-field="doc.department_id.name"/></p>
+                        <p><strong>Category:</strong> <span t-field="doc.advance_category"/></p>
+                        <p><strong>Date:</strong> <span t-field="doc.create_date"/></p>
+                        <p><strong>Amount:</strong> <span t-field="doc.amount"/></p>
+                        <p><strong>Payment Method:</strong> <span t-field="doc.payment_method"/></p>
+                    </t>
+                </t>
+                <t t-else="">
+                    <p>No records found.</p>
+                </t>
+            </main>
+        </t>
+    </template>
+    <!-- Advance Request Report -->
+    <record id="action_report_hr_advance_request" model="ir.actions.report">
+        <field name="name">Advance Request</field>
+        <field name="model">hr.advance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">advance.report_hr_advance_request</field>
+        <field name="report_file">advance.report_hr_advance_request</field>
+        <field name="print_report_name">'Advance_Request_' + object.name</field>
+        <field name="binding_model_id" ref="advance.model_hr_advance"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

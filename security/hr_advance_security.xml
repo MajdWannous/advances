@@ -1,0 +1,53 @@
+<odoo>
+    <!-- Groups -->
+    <record id="group_hr_advance_financial" model="res.groups">
+        <field name="name">HR Advance Financial</field>
+    </record>
+
+    <record id="group_hr_advance_manager" model="res.groups">
+        <field name="name">HR Advance Manager</field>
+    </record>
+
+    <!-- Access Rights -->
+    <!-- HR Advance -->
+    <record id="access_hr_advance_financial" model="ir.model.access">
+        <field name="name">hr.advance financial access</field>
+        <field name="model_id" ref="model_hr_advance"/>
+        <field name="group_id" ref="group_hr_advance_financial"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_hr_advance_manager" model="ir.model.access">
+        <field name="name">hr.advance manager access</field>
+        <field name="model_id" ref="model_hr_advance"/>
+        <field name="group_id" ref="group_hr_advance_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!-- HR Advance Settlement -->
+    <record id="access_hr_advance_settlement_financial" model="ir.model.access">
+        <field name="name">hr.advance.settlement financial access</field>
+        <field name="model_id" ref="model_hr_advance_settlement"/>
+        <field name="group_id" ref="group_hr_advance_financial"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_hr_advance_settlement_manager" model="ir.model.access">
+        <field name="name">hr.advance.settlement manager access</field>
+        <field name="model_id" ref="model_hr_advance_settlement"/>
+        <field name="group_id" ref="group_hr_advance_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>

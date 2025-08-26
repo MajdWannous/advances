@@ -1,0 +1,10 @@
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.log
+*.swp
+.idea/
+.vscode/
+*.egg-info/
+dist/

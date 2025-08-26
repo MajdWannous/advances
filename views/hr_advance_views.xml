@@ -1,0 +1,187 @@
+<odoo>
+    <!-- ================= Form View ================= -->
+    <record id="view_hr_advance_form" model="ir.ui.view">
+        <field name="name">hr.advance.form</field>
+        <field name="model">hr.advance</field>
+        <field name="arch" type="xml">
+            <form string="Advance Request">
+                <header>
+                    <button name="action_to_approve"
+                            string="To Approve"
+                            type="object"
+                            attrs="{'invisible': [('state','!=','draft')]}"/>
+                    <button name="action_approve"
+                            string="Approve"
+                            type="object"
+                            attrs="{'invisible': [('state','!=','to_approve')]}"/>
+                    <button name="action_paid"
+                            string="Paid"
+                            type="object"
+                            attrs="{'invisible': [('state','!=','approved')]}"/>
+                    <button name="action_closed"
+                            string="Close"
+                            type="object"
+                            class="btn-secondary"
+                            attrs="{'invisible': ['|',('state','not in',['paid','settled']),('all_settlements_done','=',False)]}"/>
+                    <button name="action_close_with_refund"
+                            string="Refund Remaining"
+                            type="object"
+                            class="btn-danger"
+                            attrs="{
+                                'invisible': [
+                                    '|','|',
+                                    ('state','not in',['paid','settled']),
+                                    ('all_settlements_done','=',False),
+                                    ('remaining_amount','=',0)
+                                ]
+                            }"/>
+                    <button name="%(action_report_hr_advance_request)d"
+                            string="Print Advance Report"
+                            type="action"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state','in',['approved','paid','settled','closed'])]}"/>
+                    <button name="%(action_report_hr_settlement)d"
+                            string="Print Settlement"
+                            type="action"
+                            class="btn-secondary"
+                            attrs="{'invisible':[('settlement_ids','=',[])]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="all_settlements_done" invisible="1"/>
+                        <field name="name" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="employee_id" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="department_id" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="advance_category" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="advance_duration" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="due_date" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="is_overdue" readonly="1"/>
+                        <field name="amount" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="payment_method" attrs="{'readonly': [('state','!=','draft')]}"/>
+                        <field name="remaining_amount" readonly="1"/>
+                        <field name="state" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page name="settlements" string="Settlements"
+                              attrs="{'invisible': [('state','in',['draft','to_approve'])]}">
+                            <field name="settlement_ids" context="{'default_advance_id': active_id}"
+                                   attrs="{'readonly': [('state','=','closed')]}">
+                                <tree string="Settlements" delete="false" create="true" edit="false">
+                                    <field name="amount"/>
+                                    <field name="date"/>
+                                    <field name="attachment_ids" widget="many2many_binary"
+                                           attrs="{'readonly': [('state','in',['approved','done'])]}"/>
+                                    <field name="state" readonly="1"/>
+                                </tree>
+                                <form string="Settlement">
+                                    <group>
+                                        <field name="date" required="1"
+                                               attrs="{'readonly': [('state','in',['approved','done'])]}"/>
+                                        <field name="amount" required="1"
+                                               attrs="{'readonly': [('state','in',['approved','done'])]}"/>
+                                        <field name="attachment_ids" widget="many2many_binary" required="1"
+                                               attrs="{'readonly': [('state','in',['approved','done'])]}"/>
+                                        <field name="state" readonly="1"/>
+                                    </group>
+                                    <footer>
+                                        <button name="action_reload_and_close"
+                                                string="Save And Close"
+                                                type="object"
+                                                class="btn-primary"/>
+                                        <button name="action_to_approve"
+                                                string="Submit for Approval"
+                                                type="object"
+                                                attrs="{'invisible': [('state','!=','draft')]}"/>
+                                        <button name="action_approve"
+                                                string="Approve"
+                                                type="object"
+                                                attrs="{'invisible': [('state','!=','to_approve')]}"/>
+                                        <button name="action_done"
+                                                string="Done"
+                                                type="object"
+                                                attrs="{'invisible': [('state','!=','approved')]}"/>
+                                    </footer>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ================= Tree View ================= -->
+    <record id="view_hr_advance_tree" model="ir.ui.view">
+        <field name="name">hr.advance.tree</field>
+        <field name="model">hr.advance</field>
+        <field name="arch" type="xml">
+            <tree string="Advance Requests">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="amount"/>
+                <field name="payment_method"/>
+                <field name="remaining_amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_hr_advance_aging_report_tree" model="ir.ui.view">
+        <field name="name">hr.advance.aging.report.tree</field>
+        <field name="model">hr.advance.aging.report</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="report_date"/>
+                <field name="attachment_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hr_advance_aging_report_form" model="ir.ui.view">
+        <field name="name">hr.advance.aging.report.form</field>
+        <field name="model">hr.advance.aging.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="report_date"/>
+                        <field name="attachment_id" widget="many2one_binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ================= Action ================= -->
+    <record id="action_hr_advance" model="ir.actions.act_window">
+        <field name="name">Advance Requests</field>
+        <field name="res_model">hr.advance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_hr_advance_aging_report" model="ir.actions.act_window">
+        <field name="name">Aging Reports</field>
+        <field name="res_model">hr.advance.aging.report</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- ================= Menus ================= -->
+    <menuitem id="menu_hr_advance_root" name="HR Advances" sequence="10"/>
+    <menuitem id="menu_hr_advance" name="Advance Requests"
+              parent="menu_hr_advance_root" action="action_hr_advance"/>
+    <menuitem id="menu_hr_advance_aging_root"
+              name="Aging Reports"
+              parent="menu_hr_advance_root"
+              action="action_hr_advance_aging_report"
+              sequence="20"/>
+
+</odoo>

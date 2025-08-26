@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_advance_financial,hr.advance financial access,model_hr_advance,group_hr_advance_financial,1,1,1,0
+access_hr_advance_manager,hr.advance manager access,model_hr_advance,group_hr_advance_manager,1,1,0,1
+access_hr_advance_settlement_financial,hr.advance.settlement financial access,model_hr_advance_settlement,group_hr_advance_financial,1,1,1,1
+access_hr_advance_settlement_manager,hr.advance.settlement manager access,model_hr_advance_settlement,group_hr_advance_manager,1,1,0,1
+access_hr_advance_aging_report,access_hr_advance_aging_report,model_hr_advance_aging_report,,1,1,1,1

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="advance_res_config_settings_view" model="ir.ui.view">
+        <field name="name">advance.res.config.settings.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='settings']" position="inside">
+                <div class="app_settings_block" string="HR Advance Settings">
+                    <group>
+                        <field name="advance_account_id"/>
+                        <field name="bank_account_id"/>
+                        <field name="expense_account_id"/>
+                        <field name="advance_journal_id"/>
+                    </group>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

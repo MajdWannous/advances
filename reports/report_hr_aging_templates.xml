@@ -1,0 +1,45 @@
+<odoo>
+    <template id="report_hr_advance_aging">
+        <t t-call="web.external_layout">
+            <main class="o_main">
+                <t t-set="approved_docs" t-value="docs.filtered(lambda d: d.state not in ['draft','to_approve'])"/>
+                <t t-if="approved_docs">
+                    <h2>Aging Report - Advances</h2>
+                    <table class="table table-sm o_main_table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Category</th>
+                                <th>Remaining</th>
+                                <th>Age (Days)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="approved_docs" t-as="o">
+                                <tr>
+                                    <td><span t-field="o.employee_id.name"/></td>
+                                    <td><span t-field="o.department_id.name"/></td>
+                                    <td><span t-field="o.advance_category"/></td>
+                                    <td><span t-field="o.remaining_amount"/></td>
+                                    <td><t t-esc="o.days_since_create"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+                <t t-else="">
+                    <p>No records found.</p>
+                </t>
+            </main>
+        </t>
+    </template>
+
+    <!-- Aging Report -->
+    <record id="action_report_hr_advance_aging" model="ir.actions.report">
+        <field name="name">Advance Aging Report</field>
+        <field name="model">hr.advance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">advance.report_hr_advance_aging</field>
+    </record>
+</odoo>
